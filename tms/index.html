@@ -20,7 +20,7 @@
   <p id="a"></p>
 </div>
 <script>
-// TNP_LINK_2_NGUON — đọc link mới nhất từ 2 nguồn: kênh ntfy và tệp tms/link.json trên GitHub; chỉ nhận link có chữ ký số hợp lệ của máy chủ.
+// TNP_LINK_2_NGUON_V2 — đọc link mới nhất từ 2 nguồn: kênh ntfy và tệp tms/link.json trên GitHub; chỉ nhận link có chữ ký số hợp lệ của máy chủ.
 (async function () {
   var TOPIC = "tnp-tms-0db095188e60036150";
   var KEY = {"kty":"EC","crv":"P-256","x":"UBjL4VkAz1XCC2FDcYiWCdLtTeJ7rZnoeo19YcRlthU","y":"t5o6Bu7_4C_HB-1kzBQ6--bN8P-doqERWlAoq5SaOQ4"};
@@ -49,7 +49,7 @@
       for (var i = 0; i < got[g].value.length; i++) {
         var d = got[g].value[i];
         try {
-          if (!d || !/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(d.u)) continue;
+          if (!d || !/^https:\/\/(?:[a-z0-9-]+\.){1,3}trycloudflare\.com$/.test(d.u)) continue;
           var ok = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, b64(d.s), new TextEncoder().encode(d.u));
           if (ok && (!best || d.t > best.t)) best = d;
         } catch (e) { /* bỏ qua tin không hợp lệ */ }
